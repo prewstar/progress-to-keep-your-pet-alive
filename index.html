@@ -571,10 +571,14 @@
     }
 
     function clickToFly(userName) {
-        if(checkAllNotesClean(userName)) {
+        const safeId = userName.replace(/[^a-zA-Z0-9]/g, '');
+        const playBtn = document.getElementById('playBtn_' + safeId);
+        
+        // If the Play button is visible, the creature is Happy and ready to fly!
+        if (playBtn && playBtn.style.display !== "none") {
             animateFlightSequence(userName);
         } else {
-            alert("Finish all your remaining notes across all weeks first to unlock manual flight mode! 📋✨");
+            alert("Your pet isn't happy enough to fly right now! Catch up on overdue notes or tasks first. 📋✨");
         }
     }
 
