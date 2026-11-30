@@ -101,6 +101,121 @@
         .hof-sub-btn { background: #2d3436; color: white; border: none; padding: 4px; border-radius: 4px; font-size: 0.7em; font-weight: bold; cursor: pointer; }
         .claim-alert { background: #feca57; color: #2d3436; padding: 10px; border-radius: 8px; margin: 10px 0; font-weight: bold; cursor: pointer; border: 2px solid #ff9f43; font-size: 0.9em; }
 
+        /* Bottom-Screen Pet Play Stage */
+        #petPlayStage { 
+            display: none; 
+            position: fixed; 
+            bottom: 15px; 
+            left: 0; 
+            width: 100vw; 
+            height: 280px; 
+            z-index: 9999; 
+            pointer-events: none; 
+            align-items: flex-end; 
+            justify-content: center; 
+        }
+        .play-actor-box { 
+            position: relative; 
+            width: 240px; 
+            height: 240px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        #playPetImg { 
+            width: 210px; 
+            height: 210px; 
+            object-fit: contain; 
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.35)); 
+        }
+        #playPropEmoji { position: absolute; font-size: 3em; opacity: 0; }
+        #playParticles { position: absolute; font-size: 1.8em; opacity: 0; pointer-events: none; }
+        #playSpeechBubble { 
+            position: absolute; 
+            top: -40px; 
+            background: #fff; 
+            border: 3px solid #2d3436; 
+            border-radius: 18px; 
+            padding: 8px 16px; 
+            font-weight: bold; 
+            font-size: 0.95em; 
+            color: #2d3436; 
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15); 
+            white-space: nowrap; 
+            opacity: 0; 
+        }
+
+        /* Stage Entrance & Exit (Slides in from left, exits right) */
+        @keyframes stageEnterExit {
+            0% { transform: translateX(-60vw); opacity: 0; }
+            15% { transform: translateX(0); opacity: 1; }
+            85% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(60vw); opacity: 0; }
+        }
+
+        /* 1. Emoji Fetch */
+        @keyframes ballBounceIn {
+            0%, 15% { transform: translate(35vw, -120px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            40% { transform: translate(90px, 60px) rotate(180deg); opacity: 1; }
+            55% { transform: translate(35px, -10px) rotate(280deg); opacity: 1; }
+            68% { transform: translate(10px, 35px) rotate(360deg); opacity: 1; }
+            75% { transform: translate(10px, 35px) scale(0); opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes petCatchHop {
+            0%, 58% { transform: translateY(0) scale(1); }
+            68% { transform: translateY(-40px) rotate(-10deg) scale(1.08); }
+            78% { transform: translateY(0) scale(1.06, 0.94); }
+            85%, 100% { transform: translateY(0) scale(1); }
+        }
+
+        /* 2. Treat Toss */
+        @keyframes treatDrop {
+            0%, 18% { transform: translateY(-220px) scale(1); opacity: 0; }
+            22% { opacity: 1; }
+            55% { transform: translateY(5px) scale(1); opacity: 1; }
+            65% { transform: translateY(15px) scale(0.3); opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes petNomSquish {
+            0%, 52% { transform: scale(1, 1); }
+            60% { transform: scale(1.2, 0.8); }
+            68% { transform: scale(0.9, 1.15); }
+            75% { transform: scale(1.08, 0.92); }
+            82%, 100% { transform: scale(1, 1); }
+        }
+
+        /* 3. Head Pats / Belly Rubs */
+        @keyframes handPat {
+            0%, 15% { transform: translate(80px, -120px); opacity: 0; }
+            22% { transform: translate(0px, -75px); opacity: 1; }
+            32% { transform: translate(0px, -55px) rotate(-12deg); opacity: 1; }
+            42% { transform: translate(0px, -75px) rotate(0deg); opacity: 1; }
+            52% { transform: translate(0px, -55px) rotate(-12deg); opacity: 1; }
+            62% { transform: translate(0px, -75px) rotate(0deg); opacity: 1; }
+            72% { transform: translate(0px, -55px) rotate(-12deg); opacity: 1; }
+            82% { transform: translate(80px, -120px); opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes petPatLean {
+            0%, 28%, 48%, 68%, 85%, 100% { transform: scale(1, 1); }
+            32%, 52%, 72% { transform: scale(1.1, 0.9); }
+        }
+
+        /* Floating Hearts/Sparkles & Speech Bubble */
+        @keyframes floatUpSparkles {
+            0%, 55% { transform: translateY(0) scale(0.6); opacity: 0; }
+            65% { opacity: 1; }
+            88% { transform: translateY(-90px) scale(1.2); opacity: 0; }
+            100% { opacity: 0; }
+        }
+        @keyframes bubblePop {
+            0%, 55% { opacity: 0; transform: translateY(10px) scale(0.8); }
+            65%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+            92%, 100% { opacity: 0; transform: translateY(-10px); }
+        }
+        
         /* Help Modal CSS */
         .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center; }
         .modal-content { background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; text-align: left; }
@@ -113,6 +228,16 @@
 <canvas id="confettiCanvas"></canvas>
 <div id="animationCanvasOverlay"><img id="animatedDragonflyFrame" src="" alt="Celebrating!"></div>
 
+<div id="petPlayStage">
+    <div class="play-actor-box" id="playActorBox">
+        <div id="playSpeechBubble">Yay!</div>
+        <div id="playParticles">✨💕✨</div>
+        <img id="playPetImg" src="" alt="Playing Pet">
+        <div id="playPropEmoji">🎾</div>
+    </div>
+</div>
+
+    
 <!-- HELP MODAL -->
 <button class="help-btn" onclick="document.getElementById('helpModal').style.display='flex'">📖 Help & Rules</button>
 <div id="helpModal" class="modal-bg">
@@ -249,7 +374,7 @@
                         <!-- STATUS & PLAY BUTTON -->
                         <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px; align-items:center;">
                             <div id="badge_${safeId}" class="status-badge status-happy" style="margin:0;">Status: Happy</div>
-                            <button id="playBtn_${safeId}" class="action-btn" style="padding: 5px 10px; font-size: 0.8em; flex: 0; background: #0984e3; display:none;" onclick="clickToFly('${userName}')">🎾 Play</button>
+                            <button id="playBtn_${safeId}" class="action-btn" style="padding: 5px 10px; font-size: 0.8em; flex: 0; background: #0984e3; display:none;" onclick="playWithPet('${userName}')">🎾 Play</button>
                         </div>
                         
                         <h3 style="margin-top:0;">${userName}</h3>
@@ -570,16 +695,82 @@
         return gameState.userData[userName].history.every(h => Number(h.completed) >= Number(h.total));
     }
 
+    // Clicking the portrait triggers the historical flying creature
     function clickToFly(userName) {
         const safeId = userName.replace(/[^a-zA-Z0-9]/g, '');
         const playBtn = document.getElementById('playBtn_' + safeId);
         
-        // If the Play button is visible, the creature is Happy and ready to fly!
         if (playBtn && playBtn.style.display !== "none") {
             animateFlightSequence(userName);
         } else {
             alert("Your pet isn't happy enough to fly right now! Catch up on overdue notes or tasks first. 📋✨");
         }
+    }
+
+    // Clicking the Play button triggers 1 of 3 random bottom-screen mini-games
+    function playWithPet(userName) {
+        const stage = document.getElementById('petPlayStage');
+        const actorBox = document.getElementById('playActorBox');
+        const petImg = document.getElementById('playPetImg');
+        const prop = document.getElementById('playPropEmoji');
+        const particles = document.getElementById('playParticles');
+        const bubble = document.getElementById('playSpeechBubble');
+        
+        const folder = userName.toLowerCase();
+
+        // Reset all CSS animations cleanly
+        actorBox.style.animation = 'none';
+        petImg.style.animation = 'none';
+        prop.style.animation = 'none';
+        particles.style.animation = 'none';
+        bubble.style.animation = 'none';
+        void actorBox.offsetWidth; // Force browser reflow
+
+        petImg.src = `${folder}/happy-transparent.png?v=${Date.now()}`;
+
+        // Roll 1 (Fetch), 2 (Treat Toss), or 3 (Head Pats)
+        const roll = Math.floor(Math.random() * 3) + 1;
+
+        if (roll === 1) {
+            // 1. EMOJI FETCH
+            const balls = ["🎾", "🏀", "🏈", "⚽", "🏐", "⚾"];
+            const fetchQuotes = ["Got it! ❤️", "Throw it again! 🎾", "Best catch ever! ⭐"];
+            prop.innerText = balls[Math.floor(Math.random() * balls.length)];
+            particles.innerText = "❤️ ✨ ❤️";
+            bubble.innerText = fetchQuotes[Math.floor(Math.random() * fetchQuotes.length)];
+
+            prop.style.animation = 'ballBounceIn 3.6s ease-out forwards';
+            petImg.style.animation = 'petCatchHop 3.6s ease-out forwards';
+        } else if (roll === 2) {
+            // 2. TREAT TOSS
+            const treats = ["🍓", "🍩", "🍿", "🍉", "🍪", "🧁"];
+            const treatQuotes = ["Nom nom nom! ✨", "Yummy!! 😋", "Best snack ever! 💕"];
+            prop.innerText = treats[Math.floor(Math.random() * treats.length)];
+            particles.innerText = "✨ 🌟 ✨";
+            bubble.innerText = treatQuotes[Math.floor(Math.random() * treatQuotes.length)];
+
+            prop.style.animation = 'treatDrop 3.6s ease-in forwards';
+            petImg.style.animation = 'petNomSquish 3.6s ease-out forwards';
+        } else {
+            // 3. HEAD PATS / BELLY RUBS
+            const patQuotes = ["Purrrr... 💕", "Right behind the ears! ✨", "Love you! 🥰"];
+            prop.innerText = "👋";
+            particles.innerText = "💕 ✨ 💕";
+            bubble.innerText = patQuotes[Math.floor(Math.random() * patQuotes.length)];
+
+            prop.style.animation = 'handPat 3.6s ease-in-out forwards';
+            petImg.style.animation = 'petPatLean 3.6s ease-in-out forwards';
+        }
+
+        actorBox.style.animation = 'stageEnterExit 3.6s ease-in-out forwards';
+        particles.style.animation = 'floatUpSparkles 3.6s ease-out forwards';
+        bubble.style.animation = 'bubblePop 3.6s ease-out forwards';
+
+        stage.style.display = 'flex';
+
+        setTimeout(() => {
+            stage.style.display = 'none';
+        }, 3700);
     }
 
     function triggerFullCelebration(userName) {
