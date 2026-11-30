@@ -145,12 +145,20 @@
             opacity: 0; 
         }
 
-        /* Stage Entrance & Exit (Slides in from left, exits right) */
+        /* Stage Entrance & Exit (Default: enters from left, exits right) */
         @keyframes stageEnterExit {
             0% { transform: translateX(-60vw); opacity: 0; }
             15% { transform: translateX(0); opacity: 1; }
             85% { transform: translateX(0); opacity: 1; }
             100% { transform: translateX(60vw); opacity: 0; }
+        }
+
+        /* Reverse Stage Entrance & Exit (For left-facing pets: enters from right, exits left) */
+        @keyframes stageEnterExitLeftFacing {
+            0% { transform: translateX(60vw); opacity: 0; }
+            15% { transform: translateX(0); opacity: 1; }
+            85% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(-60vw); opacity: 0; }
         }
 
         /* 1. Emoji Fetch (With excited anticipation wiggle!) */
@@ -775,7 +783,8 @@
             petImg.style.animation = 'petPatLean 3.6s ease-in-out forwards';
         }
 
-        actorBox.style.animation = 'stageEnterExit 3.6s ease-in-out forwards';
+        const entranceAnim = mouthOffset < 0 ? 'stageEnterExitLeftFacing' : 'stageEnterExit';
+        actorBox.style.animation = `${entranceAnim} 3.6s ease-in-out forwards`;
         particles.style.animation = 'floatUpSparkles 3.6s ease-out forwards';
         bubble.style.animation = 'bubblePop 3.6s ease-out forwards';
 
