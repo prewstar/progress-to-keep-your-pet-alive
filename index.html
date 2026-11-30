@@ -461,8 +461,6 @@
             const safeId = userName.replace(/[^a-zA-Z0-9]/g, '');
             const userObj = gameState.userData[userName];
             const folder = userName.toLowerCase();
-            const mouthOffset = (gameState.userData[userName] && gameState.userData[userName].mouthX) || 0;
-     actorBox.style.setProperty('--mouth-x', mouthOffset + 'px');
             
             // Toggle Pause UI Elements
             if (userObj.isPaused) {
@@ -730,6 +728,8 @@
         const bubble = document.getElementById('playSpeechBubble');
         
         const folder = userName.toLowerCase();
+        const mouthOffset = (gameState.userData[userName] && gameState.userData[userName].mouthX) || 0;
+        actorBox.style.setProperty('--mouth-x', mouthOffset + 'px');
 
         // Reset all CSS animations cleanly
         actorBox.style.animation = 'none';
